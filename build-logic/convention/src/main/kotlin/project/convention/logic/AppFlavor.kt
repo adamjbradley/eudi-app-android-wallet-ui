@@ -30,10 +30,13 @@ enum class FlavorDimension {
 enum class AppFlavor(
     val dimension: FlavorDimension,
     val applicationIdSuffix: String? = null,
-    val applicationNameSuffix: String? = null
+    val applicationNameSuffix: String? = null,
+    val appNameOverride: String? = null
 ) {
     Dev(FlavorDimension.contentType, applicationIdSuffix = ".dev"),
-    Demo(FlavorDimension.contentType)
+    Demo(FlavorDimension.contentType),
+    Au(FlavorDimension.contentType, applicationIdSuffix = ".au", appNameOverride = "MyID Wallet Australia"),
+    In(FlavorDimension.contentType, applicationIdSuffix = ".in", appNameOverride = "Aadhaar Wallet India")
 }
 
 fun Project.configureFlavors(
@@ -59,6 +62,10 @@ fun Project.configureFlavors(
                         }
                     }
                     manifestPlaceholders["appNameSuffix"] = it.applicationNameSuffix.orEmpty()
+                    if (it.appNameOverride != null) {
+                        manifestPlaceholders["appName"] = it.appNameOverride
+                        manifestPlaceholders["appNameSuffix"] = ""
+                    }
                     addConfigField(
                         "APP_VERSION",
                         version
