@@ -53,4 +53,4 @@ fastlane/report.xml
 .kotlin/*
 
 # extensions
-*.apk
+*.apk.worktrees/
