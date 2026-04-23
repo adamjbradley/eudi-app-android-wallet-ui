@@ -39,6 +39,10 @@ dependencies {
     implementation(project(LibraryModule.NetworkLogic.path))
 
     implementation(libs.androidx.biometric)
+    // openid4vp-kt types (HashAlgorithm, SupportedTransactionDataType, TransactionDataType)
+    // needed to configure RFC008 payment_data at the wallet-core Builder. wallet-core
+    // pulls these transitively at runtime but not on the compile classpath.
+    implementation(libs.eudi.siop.openid4vp.kt)
 
     testImplementation(project(LibraryModule.TestLogic.path))
 }

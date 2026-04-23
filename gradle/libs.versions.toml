@@ -52,7 +52,7 @@ slf4j = "2.0.17"
 gson = "2.13.2"
 googlePhoneNumber = "9.0.21"
 zxing = "3.5.4"
-eudiWalletCore = "0.23.0"
+eudiWalletCore = "0.24.0-waltid.1"
 cameraCore = "1.5.2"
 owaspDependencyCheck = "12.2.0"
 material3 = "1.4.0"
@@ -142,7 +142,8 @@ slf4j = { group = "org.slf4j", name = "slf4j-simple", version.ref = "slf4j" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 google-phonenumber = { group = "com.googlecode.libphonenumber", name = "libphonenumber", version.ref = "googlePhoneNumber" }
 zxing = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
-eudi-wallet-core = { group = "eu.europa.ec.eudi", name = "eudi-lib-android-wallet-core", version.ref = "eudiWalletCore" }
+eudi-wallet-core = { group = "com.github.adamjbradley", name = "eudi-lib-android-wallet-core", version.ref = "eudiWalletCore" }
+eudi-siop-openid4vp-kt = { group = "eu.europa.ec.eudi", name = "eudi-lib-jvm-openid4vp-kt", version = "0.12.2" }
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
 treessence = { group = "com.github.bastienpaulfr", name = "Treessence", version.ref = "treessence" }
 rqes-ui-sdk = { group = "eu.europa.ec.eudi", name = "eudi-lib-android-rqes-ui", version.ref = "rqesUiSDK" }

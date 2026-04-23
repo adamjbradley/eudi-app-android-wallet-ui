@@ -18,6 +18,9 @@ package eu.europa.ec.corelogic.config
 
 import android.content.Context
 import eu.europa.ec.corelogic.BuildConfig
+import eu.europa.ec.eudi.openid4vp.HashAlgorithm
+import eu.europa.ec.eudi.openid4vp.SupportedTransactionDataType
+import eu.europa.ec.eudi.openid4vp.TransactionDataType
 import eu.europa.ec.eudi.wallet.EudiWalletConfig
 import eu.europa.ec.eudi.wallet.issue.openid4vci.OpenId4VciManager
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.ClientIdScheme
@@ -57,6 +60,20 @@ internal class WalletCoreConfigImpl(
                         )
                         withFormats(
                             Format.MsoMdoc.ES256, Format.SdJwtVc.ES256
+                        )
+                        // Accept both OID4VP-default "authorization" and EWC RFC008
+                        // "payment_data" transaction_data types. walt.id's verifier
+                        // sends payment_data during PWA checkout; the wallet commits
+                        // via transaction_data_hashes in its KB-JWT.
+                        withSupportedTransactionDataTypes(
+                            SupportedTransactionDataType.SdJwtVc(
+                                type = TransactionDataType("authorization"),
+                                hashAlgorithms = setOf(HashAlgorithm.SHA_256)
+                            ),
+                            SupportedTransactionDataType.SdJwtVc(
+                                type = TransactionDataType("payment_data"),
+                                hashAlgorithms = setOf(HashAlgorithm.SHA_256)
+                            )
                         )
                     }
 
