@@ -56,7 +56,7 @@ interface ConfigLogic {
 }
 
 enum class AppFlavor {
-    DEV, DEMO
+    DEV, DEMO, AU, IN
 }
 
 enum class AppBuildType {
