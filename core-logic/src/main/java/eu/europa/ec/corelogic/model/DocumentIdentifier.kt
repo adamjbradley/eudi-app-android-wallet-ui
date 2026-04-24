@@ -35,6 +35,36 @@ sealed interface DocumentIdentifier {
             get() = "urn:eudi:pid:1"
     }
 
+    data object SdJwtAadhaarPid : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:in:gov:aadhaar:pid:1"
+    }
+
+    data object SdJwtPanCard : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:in:gov:pan:1"
+    }
+
+    data object SdJwtDrivingLicence : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:in:gov:dl:1"
+    }
+
+    data object SdJwtAuPid : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:au:gov:mygovid:pid:1"
+    }
+
+    data object SdJwtAuDrivingLicence : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:au:gov:dl:1"
+    }
+
+    data object SdJwtAuMedicare : DocumentIdentifier {
+        override val formatType: FormatType
+            get() = "urn:au:gov:medicare:1"
+    }
+
     data class OTHER(
         override val formatType: FormatType,
     ) : DocumentIdentifier
@@ -46,6 +76,12 @@ sealed interface DocumentIdentifier {
 fun FormatType.toDocumentIdentifier(): DocumentIdentifier = when (this.lowercase()) {
     DocumentIdentifier.MdocPid.formatType.lowercase() -> DocumentIdentifier.MdocPid
     DocumentIdentifier.SdJwtPid.formatType.lowercase() -> DocumentIdentifier.SdJwtPid
+    DocumentIdentifier.SdJwtAadhaarPid.formatType.lowercase() -> DocumentIdentifier.SdJwtAadhaarPid
+    DocumentIdentifier.SdJwtPanCard.formatType.lowercase() -> DocumentIdentifier.SdJwtPanCard
+    DocumentIdentifier.SdJwtDrivingLicence.formatType.lowercase() -> DocumentIdentifier.SdJwtDrivingLicence
+    DocumentIdentifier.SdJwtAuPid.formatType.lowercase() -> DocumentIdentifier.SdJwtAuPid
+    DocumentIdentifier.SdJwtAuDrivingLicence.formatType.lowercase() -> DocumentIdentifier.SdJwtAuDrivingLicence
+    DocumentIdentifier.SdJwtAuMedicare.formatType.lowercase() -> DocumentIdentifier.SdJwtAuMedicare
     else -> DocumentIdentifier.OTHER(formatType = this)
 }
 
@@ -63,6 +99,12 @@ private fun createDocumentIdentifier(
     return when (formatType.lowercase()) {
         DocumentIdentifier.MdocPid.formatType.lowercase() -> DocumentIdentifier.MdocPid
         DocumentIdentifier.SdJwtPid.formatType.lowercase() -> DocumentIdentifier.SdJwtPid
+        DocumentIdentifier.SdJwtAadhaarPid.formatType.lowercase() -> DocumentIdentifier.SdJwtAadhaarPid
+        DocumentIdentifier.SdJwtPanCard.formatType.lowercase() -> DocumentIdentifier.SdJwtPanCard
+        DocumentIdentifier.SdJwtDrivingLicence.formatType.lowercase() -> DocumentIdentifier.SdJwtDrivingLicence
+        DocumentIdentifier.SdJwtAuPid.formatType.lowercase() -> DocumentIdentifier.SdJwtAuPid
+        DocumentIdentifier.SdJwtAuDrivingLicence.formatType.lowercase() -> DocumentIdentifier.SdJwtAuDrivingLicence
+        DocumentIdentifier.SdJwtAuMedicare.formatType.lowercase() -> DocumentIdentifier.SdJwtAuMedicare
         else -> DocumentIdentifier.OTHER(formatType = formatType)
     }
 }

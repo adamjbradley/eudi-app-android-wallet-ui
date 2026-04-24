@@ -259,9 +259,19 @@ class WalletCoreDocumentsControllerImpl(
                                 fallback = id.value
                             )
 
+                            val pidIdentifiers = setOf(
+                                DocumentIdentifier.MdocPid,
+                                DocumentIdentifier.SdJwtPid,
+                                DocumentIdentifier.SdJwtAadhaarPid,
+                                DocumentIdentifier.SdJwtPanCard,
+                                DocumentIdentifier.SdJwtDrivingLicence,
+                                DocumentIdentifier.SdJwtAuPid,
+                                DocumentIdentifier.SdJwtAuDrivingLicence,
+                                DocumentIdentifier.SdJwtAuMedicare,
+                            )
                             val isPid = when (config) {
-                                is MsoMdocCredential -> config.docType.toDocumentIdentifier() == DocumentIdentifier.MdocPid
-                                is SdJwtVcCredential -> config.type.toDocumentIdentifier() == DocumentIdentifier.SdJwtPid
+                                is MsoMdocCredential -> config.docType.toDocumentIdentifier() in pidIdentifiers
+                                is SdJwtVcCredential -> config.type.toDocumentIdentifier() in pidIdentifiers
                                 else -> false
                             }
 
@@ -317,7 +327,13 @@ class WalletCoreDocumentsControllerImpl(
         getAllDocumentsByType(
             documentIdentifiers = listOf(
                 DocumentIdentifier.MdocPid,
-                DocumentIdentifier.SdJwtPid
+                DocumentIdentifier.SdJwtPid,
+                DocumentIdentifier.SdJwtAadhaarPid,
+                DocumentIdentifier.SdJwtPanCard,
+                DocumentIdentifier.SdJwtDrivingLicence,
+                DocumentIdentifier.SdJwtAuPid,
+                DocumentIdentifier.SdJwtAuDrivingLicence,
+                DocumentIdentifier.SdJwtAuMedicare,
             )
         ).minByOrNull { it.createdAt }
 

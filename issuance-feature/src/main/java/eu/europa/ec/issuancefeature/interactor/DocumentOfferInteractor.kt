@@ -173,6 +173,7 @@ class DocumentOfferInteractorImpl(
                                 response.offer.offeredDocuments.any { offeredDocument ->
                                     val id = offeredDocument.documentIdentifier
                                     id == DocumentIdentifier.MdocPid || id == DocumentIdentifier.SdJwtPid
+                                            || id == DocumentIdentifier.SdJwtAadhaarPid || id == DocumentIdentifier.SdJwtAuPid
                                 }
 
                             if (hasMainPid || hasPidInOffer) {

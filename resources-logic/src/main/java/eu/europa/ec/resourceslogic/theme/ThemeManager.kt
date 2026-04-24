@@ -18,11 +18,14 @@ package eu.europa.ec.resourceslogic.theme
 import android.os.Build
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import eu.europa.ec.resourceslogic.R
 import eu.europa.ec.resourceslogic.theme.sets.ThemeSet
 import eu.europa.ec.resourceslogic.theme.templates.ThemeColorsTemplate
 import eu.europa.ec.resourceslogic.theme.templates.ThemeColorsTemplate.Companion.toColorScheme
@@ -57,17 +60,23 @@ class ThemeManager {
         val lightColorScheme = set.lightColors
         val darkColorScheme = set.darkColors
 
-        val colorScheme = when {
+        val context = LocalContext.current
+        val flavorPrimary = Color(context.getColor(R.color.theme_primary))
+        val flavorAccent = Color(context.getColor(R.color.theme_accent))
+
+        val baseColorScheme = when {
             !disableDynamicTheming && dynamicThemeSupported -> {
                 when {
-                    darkTheme -> dynamicDarkColorScheme(LocalContext.current)
-                    else -> dynamicLightColorScheme(LocalContext.current)
+                    darkTheme -> dynamicDarkColorScheme(context)
+                    else -> dynamicLightColorScheme(context)
                 }
             }
 
             darkTheme -> darkColorScheme
             else -> lightColorScheme
         }
+
+        val colorScheme = baseColorScheme.applyFlavorColors(flavorPrimary, flavorAccent)
 
         set = set.copy(isInDarkMode = darkTheme)
 
@@ -232,4 +241,19 @@ class ThemeManager {
             }
         }
     }
+}
+
+private val defaultPrimary = Color(0xFF2A5FD9)
+private val defaultAccent = Color(0xFFD6D9F9)
+
+private fun ColorScheme.applyFlavorColors(
+    flavorPrimary: Color,
+    flavorAccent: Color
+): ColorScheme {
+    if (flavorPrimary == defaultPrimary && flavorAccent == defaultAccent) return this
+    return copy(
+        primary = flavorPrimary,
+        secondary = flavorAccent,
+        primaryContainer = flavorAccent,
+    )
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_pin_create_title">Welcome to MyID Wallet Australia</string>
+    <string name="quick_pin_create_enter_subtitle">Secure your wallet with a PIN code and connect to your Australian Digital ID.</string>
+    <string name="quick_pin_create_success_description">To activate your wallet, connect to your Australian Digital ID system.</string>
+    <string name="biometric_login_biometrics_enabled_subtitle">Use your biometrics to access MyID Wallet Australia.</string>
+    <string name="biometric_login_biometrics_not_enabled_subtitle">To access MyID Wallet Australia you need to provide your PIN.</string>
+    <string name="app_brand_line1">MyID Wallet</string>
+    <string name="app_brand_line2">Australia</string>
+</resources>
