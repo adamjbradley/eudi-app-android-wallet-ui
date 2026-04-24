@@ -1,24 +1,10 @@
-/*
- * Copyright (c) 2023 European Commission
- *
- * Licensed under the EUPL, Version 1.2 or - as soon they will be approved by the European
- * Commission - subsequent versions of the EUPL (the "Licence"); You may not use this work
- * except in compliance with the Licence.
- *
- * You may obtain a copy of the Licence at:
- * https://joinup.ec.europa.eu/software/page/eupl
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the Licence is distributed on an "AS IS" basis, WITHOUT WARRANTIES OR CONDITIONS OF
- * ANY KIND, either express or implied. See the Licence for the specific language
- * governing permissions and limitations under the Licence.
- */
-
 package eu.europa.ec.corelogic.config
 
 import android.content.Context
 import eu.europa.ec.corelogic.BuildConfig
+import eu.europa.ec.corelogic.model.DocumentIdentifier
 import eu.europa.ec.eudi.wallet.EudiWalletConfig
+import eu.europa.ec.eudi.wallet.document.CreateDocumentSettings.CredentialPolicy
 import eu.europa.ec.eudi.wallet.issue.openid4vci.OpenId4VciManager
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.ClientIdScheme
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.Format
@@ -72,9 +58,13 @@ internal class WalletCoreConfigImpl(
                         R.raw.dc4eu,
                         R.raw.r45_staging,
                         R.raw.test_pid_issuer,
+                        R.raw.au_issuer_iaca,
+                        R.raw.in_issuer_iaca,
                         R.raw.verifier_example_com,
                         R.raw.verifier2_theaustraliahack,
-                        R.raw.rp_theaustraliahack
+                        R.raw.rp_theaustraliahack,
+                        R.raw.in_rp_digilocker,
+                        R.raw.de_rp_bsi
                     )
                 }
             }
@@ -85,11 +75,29 @@ internal class WalletCoreConfigImpl(
         get() = listOf(
             OpenId4VciManager.Config.Builder()
                 .withIssuerUrl(issuerUrl = "https://issuer.theaustraliahack.com/issuers/4bb447ff-661f-4589-bf17-6d97d2a322be/draft13")
-                .withClientAuthenticationType(OpenId4VciManager.ClientAuthenticationType.None(clientId = "myid-wallet-au"))
+                .withClientAuthenticationType(OpenId4VciManager.ClientAuthenticationType.None(clientId = "eudi-wallet-au"))
                 .withAuthFlowRedirectionURI(BuildConfig.ISSUE_AUTHORIZATION_DEEPLINK)
                 .withParUsage(OpenId4VciManager.Config.ParUsage.IF_SUPPORTED)
                 .withDPoPUsage(OpenId4VciManager.Config.DPoPUsage.Disabled)
                 .build()
+        )
+
+    override val documentIssuanceConfig: DocumentIssuanceConfig
+        get() = DocumentIssuanceConfig(
+            defaultRule = DocumentIssuanceRule(
+                policy = CredentialPolicy.RotateUse,
+                numberOfCredentials = 100
+            ),
+            documentSpecificRules = mapOf(
+                DocumentIdentifier.MdocPid to DocumentIssuanceRule(
+                    policy = CredentialPolicy.RotateUse,
+                    numberOfCredentials = 100
+                ),
+                DocumentIdentifier.SdJwtPid to DocumentIssuanceRule(
+                    policy = CredentialPolicy.RotateUse,
+                    numberOfCredentials = 100
+                ),
+            )
         )
 
     override val rpCertificatesUrl: String

@@ -16,5 +16,6 @@
   -->
 
 <resources>
-
+    <color name="theme_primary">#2A5FD9</color>
+    <color name="theme_accent">#D6D9F9</color>
 </resources>

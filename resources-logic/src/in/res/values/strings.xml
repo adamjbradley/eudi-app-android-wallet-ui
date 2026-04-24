@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_pin_create_title">Welcome to Aadhaar Wallet India</string>
+    <string name="quick_pin_create_enter_subtitle">Secure your wallet with a PIN code and connect to your Aadhaar Digital ID.</string>
+    <string name="quick_pin_create_success_description">To activate your wallet, connect to your Aadhaar Digital ID system.</string>
+    <string name="biometric_login_biometrics_enabled_subtitle">Use your biometrics to access Aadhaar Wallet India.</string>
+    <string name="biometric_login_biometrics_not_enabled_subtitle">To access Aadhaar Wallet India you need to provide your PIN.</string>
+    <string name="app_brand_line1">Aadhaar Wallet</string>
+    <string name="app_brand_line2">India</string>
+</resources>

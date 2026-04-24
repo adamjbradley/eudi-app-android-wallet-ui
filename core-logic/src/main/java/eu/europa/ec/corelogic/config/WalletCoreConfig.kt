@@ -67,6 +67,12 @@ interface WalletCoreConfig {
                 DocumentCategory.Government to listOf(
                     DocumentIdentifier.MdocPid,
                     DocumentIdentifier.SdJwtPid,
+                    DocumentIdentifier.SdJwtAadhaarPid,
+                    DocumentIdentifier.SdJwtPanCard,
+                    DocumentIdentifier.SdJwtDrivingLicence,
+                    DocumentIdentifier.SdJwtAuPid,
+                    DocumentIdentifier.SdJwtAuDrivingLicence,
+                    DocumentIdentifier.SdJwtAuMedicare,
                     DocumentIdentifier.OTHER(
                         formatType = "org.iso.18013.5.1.mDL"
                     ),
