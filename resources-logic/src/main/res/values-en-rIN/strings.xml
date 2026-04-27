@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="request_no_data">The requested document is not available in your IN Wallet.
+        Please contact the authorised issuer for further information.</string>
+</resources>
